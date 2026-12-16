@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registration API Dashboard</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #0b1220;
+            color: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 48px 20px;
+            background: radial-gradient(ellipse at top, #172554, #0b1220 55%);
+        }
+
+        main {
+            width: min(760px, 100%);
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        h1, h2, p {
+            margin-top: 0;
+        }
+
+        h1 {
+            margin-bottom: 6px;
+            font-size: clamp(24px, 5vw, 34px);
+        }
+
+        .subtitle, .muted {
+            color: #94a3b8;
+        }
+
+        .status {
+            flex-shrink: 0;
+            padding: 8px 12px;
+            border: 1px solid #166534;
+            border-radius: 999px;
+            background: #052e16;
+            color: #86efac;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .card {
+            margin-bottom: 20px;
+            padding: 24px;
+            border: 1px solid #263449;
+            border-radius: 16px;
+            background: rgb(17 26 43 / 90%);
+            box-shadow: 0 16px 40px rgb(0 0 0 / 18%);
+        }
+
+        .metric {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .metric-value {
+            margin: 0;
+            color: #fff;
+            font-size: 48px;
+            font-weight: 700;
+        }
+
+        .metric-label {
+            margin-bottom: 8px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        h2 {
+            margin-bottom: 18px;
+            font-size: 18px;
+        }
+
+        .endpoint {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-top: 1px solid #263449;
+        }
+
+        .method {
+            min-width: 48px;
+            color: #86efac;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        code {
+            color: #bfdbfe;
+            font-size: 14px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 32px 16px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <div>
+                <h1>Registration API</h1>
+                <p class="subtitle">Developer dashboard</p>
+            </div>
+            <span class="status">● API online</span>
+        </header>
+
+        <section class="card metric" aria-label="Registration totals">
+            <div>
+                <p class="metric-label">Users stored in MongoDB</p>
+                <p class="metric-value">{{ total_users }}</p>
+            </div>
+            <span aria-hidden="true" style="font-size: 32px;">&#128202;</span>
+        </section>
+
+        <section class="card">
+            <h2>Available endpoints</h2>
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <code>/</code>
+                <span class="muted">Developer dashboard</span>
+            </div>
+            <div class="endpoint">
+                <span class="method">POST</span>
+                <code>/submit</code>
+                <span class="muted">Register a user</span>
+            </div>
+        </section>
+
+        <p class="muted">Refresh this page to see the latest registration count.</p>
+    </main>
+</body>
+</html>
